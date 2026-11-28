@@ -1,3 +1,15 @@
+# Adapted from CatVTON (model/attn_processor.py) by Zheng Chong et al.
+#   Paper: https://arxiv.org/abs/2407.15886
+#   Code:  https://huggingface.co/spaces/zhengchong/CatVTON
+#   Original licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+#
+# Portions of this file (AttnProcessor2_0) are derived from Hugging Face Diffusers
+# (https://github.com/huggingface/diffusers), Copyright The HuggingFace Team,
+# licensed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+#
+# Modified by the VirtualTryOnStyleStudio contributors: removed comments; code otherwise unchanged.
+# This adapted version is licensed under CC BY-NC-SA 4.0.
+
 from torch.nn import functional as F
 import torch
 

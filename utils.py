@@ -1,3 +1,16 @@
+# Adapted from CatVTON (utils.py) by Zheng Chong et al.
+#   Paper: https://arxiv.org/abs/2407.15886
+#   Code:  https://huggingface.co/spaces/zhengchong/CatVTON
+#   Original licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+#
+# Portions of this file (prepare_image, prepare_mask_image, numpy_to_pil) are derived from Hugging Face Diffusers
+# (https://github.com/huggingface/diffusers), Copyright The HuggingFace Team,
+# licensed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+#
+# Modified by the VirtualTryOnStyleStudio contributors: kept only the image helpers this project uses; removed training and
+#   evaluation utilities.
+# This adapted version is licensed under CC BY-NC-SA 4.0.
+
 import PIL
 import numpy as np
 import torch

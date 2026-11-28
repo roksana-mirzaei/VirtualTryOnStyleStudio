@@ -49,15 +49,27 @@ In plain English:
 
 This summary is for convenience only. The [LICENSE](LICENSE) file is the legally binding text.
 
-**Third-party code keeps its own licence.** The main licence above covers this repository as a whole. These folders contain code from other projects and are still covered by their original licences and copyright notices:
+### Scope of this licence
+
+The CC BY-NC-SA 4.0 licence applies only to the original work created by the project contributors, including their original source code and documentation, and their changes to adapted code.
+
+It does not replace, modify or override the original licences of third-party software, adapted code, pretrained models, model weights, datasets or other externally sourced materials included in or used by this project.
+
+Third-party materials remain the property of their respective copyright holders and are governed by their original licences and terms. Code adapted from CatVTON was originally licensed under CC BY-NC-SA 4.0, and it stays under that licence with credit to its original authors. Please read the [Third-party licences](#third-party-licences) and [Acknowledgements / Credits](#acknowledgements--credits) sections before using or redistributing this project.
+
+### Third-party licences
+
+For a full list of every third-party component, with authors, sources, licences and verified revisions, see [licenses/THIRD_PARTY_NOTICES.md](licenses/THIRD_PARTY_NOTICES.md).
+
+These folders and files contain code from other projects and keep their original licences and copyright notices:
 
 | Folder | Original project | Licence |
 |---|---|---|
 | `detectron2/` | [Detectron2](https://github.com/facebookresearch/detectron2) | Apache 2.0, see [detectron2/LICENSE](detectron2/LICENSE) |
 | `densepose/` | [DensePose](https://github.com/facebookresearch/detectron2/tree/main/projects/DensePose) (part of Detectron2) | Apache 2.0, see [densepose/LICENSE](densepose/LICENSE) |
 | `tryon/Self_Correction_Human_Parsing/` | [Self-Correction Human Parsing](https://github.com/GoGoDuck912/Self-Correction-Human-Parsing) | MIT, see [tryon/Self_Correction_Human_Parsing/LICENSE](tryon/Self_Correction_Human_Parsing/LICENSE) |
-
-`tryon/Self_Correction_Human_Parsing/utils/transforms.py` comes from Microsoft's [HRNet](https://github.com/leoxiaobin/deep-high-resolution-net.pytorch) and keeps its MIT notice in the file header.
+| `tryon/Self_Correction_Human_Parsing/utils/transforms.py` | [HRNet](https://github.com/leoxiaobin/deep-high-resolution-net.pytorch) by Microsoft | MIT, notice kept in the file header |
+| `tryon/pipeline.py`, `tryon/attn_processor.py`, `tryon/utils.py`, `tryon/mask.py`, `tryon/DensePose/__init__.py`, `tryon/Self_Correction_Human_Parsing/__init__.py`, `utils.py` | Adapted from [CatVTON](https://arxiv.org/abs/2407.15886); parts come from [Diffusers](https://github.com/huggingface/diffusers) | CC BY-NC-SA 4.0 (Diffusers parts: Apache 2.0), notice at the top of each file |
 
 **Model weights are not included in this repository.** They are downloaded separately and keep their own licences. See [Model weights](#model-weights).
 
@@ -74,15 +86,19 @@ This project builds on the work of the following projects. We thank their author
 
 ### Model weights
 
-None of these files are in this repository. Each one keeps its own licence.
+None of these files are in this repository. Each one keeps its own licence, which can be different from the licence of the code that loads it. The local checkpoints were checked by SHA-256 hash against the upstream files. See [licenses/THIRD_PARTY_NOTICES.md](licenses/THIRD_PARTY_NOTICES.md#2-pretrained-model-weights-not-included-in-this-repository) for exact revisions.
 
 | Weights | Used for | Source | Licence |
 |---|---|---|---|
 | `checkpoints/attn/tryon.safetensors` | Try-on attention weights | CatVTON's `mix-48k-1024/attention/model.safetensors` from [zhengchong/CatVTON](https://huggingface.co/zhengchong/CatVTON) (identical file, renamed) | CC BY-NC-SA 4.0 |
 | `booksforcharlie/stable-diffusion-inpainting` | Base inpainting UNet and scheduler | [Hugging Face](https://huggingface.co/booksforcharlie/stable-diffusion-inpainting), downloaded at runtime | [CreativeML OpenRAIL-M](https://huggingface.co/spaces/CompVis/stable-diffusion-license) |
 | `stabilityai/sd-vae-ft-mse` | VAE | [Hugging Face](https://huggingface.co/stabilityai/sd-vae-ft-mse), downloaded at runtime | MIT |
-| `checkpoints/densepose/model_final_162be9.pkl` | DensePose R_50_FPN_s1x | [DensePose model zoo](https://github.com/facebookresearch/detectron2/blob/main/projects/DensePose/doc/DENSEPOSE_IUV.md#ModelZoo) | Apache 2.0 |
-| `checkpoints/human_parsing/exp-schp-*-{atr,lip}.pth` | SCHP human parsing (ATR and LIP) | [SCHP releases](https://github.com/GoGoDuck912/Self-Correction-Human-Parsing) | MIT |
+| `checkpoints/densepose/model_final_162be9.pkl` | DensePose R_50_FPN_s1x | [DensePose model zoo](https://github.com/facebookresearch/detectron2/blob/main/projects/DensePose/doc/DENSEPOSE_IUV.md#ModelZoo) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (the DensePose *code* is Apache 2.0) |
+| `checkpoints/human_parsing/exp-schp-*-{atr,lip}.pth` | SCHP human parsing (ATR and LIP) | [SCHP trained models](https://github.com/GoGoDuck912/Self-Correction-Human-Parsing) | No separate licence stated for the weights; the SCHP repository is MIT |
+
+All four files in `checkpoints/` are identical to the copies in CatVTON's model repository [zhengchong/CatVTON](https://huggingface.co/zhengchong/CatVTON).
+
+**Note on CreativeML OpenRAIL-M:** this is not a non-commercial licence like CC BY-NC-SA. It has its own use-based restrictions, and anyone who redistributes the weights must pass those restrictions on. Read the [full licence](https://huggingface.co/spaces/CompVis/stable-diffusion-license) before using the Stable Diffusion weights.
 
 ### References
 

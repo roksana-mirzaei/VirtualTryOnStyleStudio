@@ -1,3 +1,12 @@
+# Adapted from CatVTON (model/SCHP/__init__.py) by Zheng Chong et al.
+#   Paper: https://arxiv.org/abs/2407.15886
+#   Code:  https://huggingface.co/spaces/zhengchong/CatVTON
+#   Original licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+#
+# Modified by the VirtualTryOnStyleStudio contributors: renamed SCHP to SelfCorrectionHumanParsing and renamed its arguments;
+#   updated imports for this repository's layout.
+# This adapted version is licensed under CC BY-NC-SA 4.0.
+
 from tryon.Self_Correction_Human_Parsing import networks
 from tryon.Self_Correction_Human_Parsing.utils.transforms import get_affine_transform, transform_logits
 

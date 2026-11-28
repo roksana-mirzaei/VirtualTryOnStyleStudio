@@ -1,3 +1,12 @@
+# Adapted from CatVTON (model/utils.py) by Zheng Chong et al.
+#   Paper: https://arxiv.org/abs/2407.15886
+#   Code:  https://huggingface.co/spaces/zhengchong/CatVTON
+#   Original licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+#
+# Modified by the VirtualTryOnStyleStudio contributors: renamed the cross_attn_cls argument to cross_attention_class; removed
+#   functions this project does not use.
+# This adapted version is licensed under CC BY-NC-SA 4.0.
+
 import torch
 from tryon.attn_processor import SkipAttnProcessor, AttnProcessor2_0
 

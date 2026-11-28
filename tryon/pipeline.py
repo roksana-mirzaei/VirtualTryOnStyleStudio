@@ -1,3 +1,13 @@
+# Adapted from CatVTON (model/pipeline.py) by Zheng Chong et al.
+#   Paper: https://arxiv.org/abs/2407.15886
+#   Code:  https://huggingface.co/spaces/zhengchong/CatVTON
+#   Original licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+#
+# Modified by the VirtualTryOnStyleStudio contributors: renamed CatVTONPipeline to Pipeline and renamed its arguments and variables;
+#   moved input checks into validate_inputs(); load a single local attention
+#   checkpoint instead of downloading one; changed the safety-checker placeholder image.
+# This adapted version is licensed under CC BY-NC-SA 4.0.
+
 import inspect
 import os
 from typing import Union

@@ -1,3 +1,12 @@
+# Adapted from CatVTON (model/cloth_masker.py) by Zheng Chong et al.
+#   Paper: https://arxiv.org/abs/2407.15886
+#   Code:  https://huggingface.co/spaces/zhengchong/CatVTON
+#   Original licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+#
+# Modified by the VirtualTryOnStyleStudio contributors: renamed AutoMasker to Masker, part_mask_of to select_part and hull_mask to
+#   smoothen; restructured the class and removed unused helpers.
+# This adapted version is licensed under CC BY-NC-SA 4.0.
+
 import os
 from PIL import Image
 from typing import Union

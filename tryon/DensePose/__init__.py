@@ -1,3 +1,12 @@
+# Adapted from CatVTON (model/DensePose/__init__.py) by Zheng Chong et al.
+#   Paper: https://arxiv.org/abs/2407.15886
+#   Code:  https://huggingface.co/spaces/zhengchong/CatVTON
+#   Original licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+#
+# Modified by the VirtualTryOnStyleStudio contributors: model_path is now required; fixed temporary file name; execute_on_outputs is
+#   a static method.
+# This adapted version is licensed under CC BY-NC-SA 4.0.
+
 
 import glob
 import os

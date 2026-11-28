@@ -34,3 +34,68 @@ Project documentation: [https://roksana-mirzaei.github.io/2026/01/23/VirtualTryO
 
 * You need an NVIDIA GPU (see requirements in the repo).
 * Build and deploy the Docker image, or deploy on Hugging Face Spaces with an NVIDIA machine.
+
+## License
+
+This project is licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/). The full legal text is in the [LICENSE](LICENSE) file.
+
+In plain English:
+
+- **Free for learning, research and personal use.** You can use, copy and change this project for non-commercial purposes.
+- **No commercial use.** You may not use this project, or anything built from it, for commercial purposes.
+- **Give credit.** If you share this project or a modified version, credit the original authors, link to the licence, and say what you changed.
+- **Share alike.** If you share a modified version, you must release it under the same CC BY-NC-SA 4.0 licence.
+- **Contributions are welcome.** See [Contributing](#contributing) below.
+
+This summary is for convenience only. The [LICENSE](LICENSE) file is the legally binding text.
+
+**Third-party code keeps its own licence.** The main licence above covers this repository as a whole. These folders contain code from other projects and are still covered by their original licences and copyright notices:
+
+| Folder | Original project | Licence |
+|---|---|---|
+| `detectron2/` | [Detectron2](https://github.com/facebookresearch/detectron2) | Apache 2.0, see [detectron2/LICENSE](detectron2/LICENSE) |
+| `densepose/` | [DensePose](https://github.com/facebookresearch/detectron2/tree/main/projects/DensePose) (part of Detectron2) | Apache 2.0, see [densepose/LICENSE](densepose/LICENSE) |
+| `tryon/Self_Correction_Human_Parsing/` | [Self-Correction Human Parsing](https://github.com/GoGoDuck912/Self-Correction-Human-Parsing) | MIT, see [tryon/Self_Correction_Human_Parsing/LICENSE](tryon/Self_Correction_Human_Parsing/LICENSE) |
+
+`tryon/Self_Correction_Human_Parsing/utils/transforms.py` comes from Microsoft's [HRNet](https://github.com/leoxiaobin/deep-high-resolution-net.pytorch) and keeps its MIT notice in the file header.
+
+**Model weights are not included in this repository.** They are downloaded separately and keep their own licences. See [Model weights](#model-weights).
+
+## Acknowledgements / Credits
+
+This project builds on the work of the following projects. We thank their authors.
+
+- **[CatVTON](https://arxiv.org/abs/2407.15886)** by Zheng Chong et al. ([Hugging Face Space](https://huggingface.co/spaces/zhengchong/CatVTON)). The try-on pipeline (`tryon/pipeline.py`), the attention processors and adapter helpers (`tryon/attn_processor.py`, `tryon/utils.py`), the mask generator (`tryon/mask.py`), the DensePose and SCHP wrappers (`tryon/DensePose/`, `tryon/Self_Correction_Human_Parsing/__init__.py`) and the image helpers in `utils.py` are adapted from CatVTON, with modifications (renamed classes and functions, restructured code, a FastAPI service and evaluation metrics). The pretrained try-on attention weights are also CatVTON's (see [Model weights](#model-weights)). CatVTON is licensed under CC BY-NC-SA 4.0.
+- **[Hugging Face Diffusers](https://github.com/huggingface/diffusers)** (Apache 2.0). Used for the VAE, UNet, DDIM scheduler and safety checker. Parts of the pipeline and attention code follow Diffusers' implementations.
+- **[Stable Diffusion inpainting](https://huggingface.co/booksforcharlie/stable-diffusion-inpainting)**. The base inpainting model. The model weights are under the [CreativeML OpenRAIL-M licence](https://huggingface.co/spaces/CompVis/stable-diffusion-license). They are downloaded from Hugging Face at runtime and are **not** included in this repository. The VAE [stabilityai/sd-vae-ft-mse](https://huggingface.co/stabilityai/sd-vae-ft-mse) (MIT) is downloaded the same way.
+- **[Detectron2](https://github.com/facebookresearch/detectron2) and [DensePose](https://github.com/facebookresearch/detectron2/tree/main/projects/DensePose)** by Meta AI Research (Apache 2.0). Bundled in `detectron2/` and `densepose/`.
+- **[Self-Correction Human Parsing (SCHP)](https://github.com/GoGoDuck912/Self-Correction-Human-Parsing)** by Peike Li et al. (MIT). The network code is bundled in `tryon/Self_Correction_Human_Parsing/`. `utils/transforms.py` in that folder comes from Microsoft's [HRNet](https://github.com/leoxiaobin/deep-high-resolution-net.pytorch) (MIT).
+- **Other libraries:** [PyTorch](https://pytorch.org/), [Hugging Face Transformers](https://github.com/huggingface/transformers), [Accelerate](https://github.com/huggingface/accelerate), [FastAPI](https://fastapi.tiangolo.com/), [OpenCV](https://opencv.org/) and [scikit-image](https://scikit-image.org/) (used for the SSIM/PSNR metrics in `evaluation/`).
+
+### Model weights
+
+None of these files are in this repository. Each one keeps its own licence.
+
+| Weights | Used for | Source | Licence |
+|---|---|---|---|
+| `checkpoints/attn/tryon.safetensors` | Try-on attention weights | CatVTON's `mix-48k-1024/attention/model.safetensors` from [zhengchong/CatVTON](https://huggingface.co/zhengchong/CatVTON) (identical file, renamed) | CC BY-NC-SA 4.0 |
+| `booksforcharlie/stable-diffusion-inpainting` | Base inpainting UNet and scheduler | [Hugging Face](https://huggingface.co/booksforcharlie/stable-diffusion-inpainting), downloaded at runtime | [CreativeML OpenRAIL-M](https://huggingface.co/spaces/CompVis/stable-diffusion-license) |
+| `stabilityai/sd-vae-ft-mse` | VAE | [Hugging Face](https://huggingface.co/stabilityai/sd-vae-ft-mse), downloaded at runtime | MIT |
+| `checkpoints/densepose/model_final_162be9.pkl` | DensePose R_50_FPN_s1x | [DensePose model zoo](https://github.com/facebookresearch/detectron2/blob/main/projects/DensePose/doc/DENSEPOSE_IUV.md#ModelZoo) | Apache 2.0 |
+| `checkpoints/human_parsing/exp-schp-*-{atr,lip}.pth` | SCHP human parsing (ATR and LIP) | [SCHP releases](https://github.com/GoGoDuck912/Self-Correction-Human-Parsing) | MIT |
+
+### References
+
+If you use this project in research, please cite the original works it is built on:
+
+- Zheng Chong et al. *CatVTON: Concatenation Is All You Need for Virtual Try-On with Diffusion Models.* 2024. [arXiv:2407.15886](https://arxiv.org/abs/2407.15886)
+- Robin Rombach et al. *High-Resolution Image Synthesis with Latent Diffusion Models.* CVPR 2022. [arXiv:2112.10752](https://arxiv.org/abs/2112.10752)
+- Jiaming Song et al. *Denoising Diffusion Implicit Models.* ICLR 2021. [arXiv:2010.02502](https://arxiv.org/abs/2010.02502)
+- Rıza Alp Güler et al. *DensePose: Dense Human Pose Estimation In The Wild.* CVPR 2018. [arXiv:1802.00434](https://arxiv.org/abs/1802.00434)
+- Yuxin Wu et al. *Detectron2.* 2019. [github.com/facebookresearch/detectron2](https://github.com/facebookresearch/detectron2)
+- Peike Li et al. *Self-Correction for Human Parsing.* IEEE TPAMI 2020. [arXiv:1910.09777](https://arxiv.org/abs/1910.09777)
+- Ke Sun et al. *Deep High-Resolution Representation Learning for Human Pose Estimation.* CVPR 2019. [arXiv:1902.09212](https://arxiv.org/abs/1902.09212)
+
+## Contributing
+
+Pull requests are welcome. By contributing to this project, you agree that your contributions are licensed under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) licence.
